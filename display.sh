@@ -121,7 +121,7 @@ try() {
     depth=10
     $was || cm=hdr
   elif $was; then
-    cm=srgb depth=8
+    cm=srgb depth=8 white=80 # Hyprland's own value
   fi
   [[ $cm =~ ^[a-z0-9]+$ && $scale =~ ^[0-9.]+$ ]] || fail "unexpected answer from Hyprland"
 

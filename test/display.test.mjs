@@ -156,6 +156,9 @@ test("HDR sets a readable brightness for ordinary windows, but keeps one set by 
   const e = desk([{ ...whole, colorManagementPreset: "hdr", currentFormat: "XRGB2101010", sdrMaxLuminance: 120 }])
   e.run("try", "DP-1", "5120x1440@119.97", "on")
   assert.match(e.log(), /sdr_max_luminance = 120 \}/)
+  e.run("back")
+  e.run("try", "DP-1", "5120x1440@59.98", "off")
+  assert.match(e.log(), /cm = "srgb", sdr_max_luminance = 80 \}/)
 })
 
 test("knows whether the screensaver is there, and whether Omarchy can install one", () => {
