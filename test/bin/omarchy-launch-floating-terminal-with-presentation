@@ -1,0 +1,2 @@
+#!/bin/bash
+echo "terminal: $*" >>"$FAKE/log"

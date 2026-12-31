@@ -157,3 +157,10 @@ test("HDR sets a readable brightness for ordinary windows, but keeps one set by 
   e.run("try", "DP-1", "5120x1440@119.97", "on")
   assert.match(e.log(), /sdr_max_luminance = 120 \}/)
 })
+
+test("knows whether the screensaver is there, and whether Omarchy can install one", () => {
+  const d = desk([split])
+  assert.deepEqual([d.state().installed, d.state().installer], [true, true])
+  d.flag("no-glass")
+  assert.deepEqual([d.state().installed, d.state().installer], [false, true])
+})

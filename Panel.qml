@@ -22,7 +22,7 @@ Panel {
   readonly property string script: String(Qt.resolvedUrl("display.sh")).replace(/^file:\/\//, "")
 
   // ---- What display.sh says ----
-  property var desk: ({ monitors: [], trial: null, installed: true, current: true, quality: "", sound: "" })
+  property var desk: ({ monitors: [], trial: null, installed: true, installer: true, current: true, quality: "", sound: "" })
   readonly property string screenName: button.QsWindow.window && button.QsWindow.window.screen ? button.QsWindow.window.screen.name : ""
   readonly property var monitor: {
     const all = desk.monitors
@@ -88,6 +88,12 @@ Panel {
   function useBest() { if (info && info.improvable) attempt(info.best.mode, info.hdr) }
   // Not in the first moments, or the Enter that started the change could also keep it.
   function keep() { if (trial && Date.now() - since > 800) run(["keep"]) }
+  // Omarchy's own installer, in the terminal window its menu opens for it, so its messages can be read.
+  readonly property string screensaver: "https://github.com/james-andrew-walsh/omarchy-glass-screensaver.git"
+  function install() {
+    root.close()
+    Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation", "omarchy-screensaver-install " + screensaver])
+  }
   function preview() {
     root.close()
     Quickshell.execDetached(desk.current ? ["omarchy-launch-screensaver", "force"] : ["omarchy-screensaver-set", "glass"])
@@ -130,7 +136,7 @@ Panel {
     if (info && info.rates.length > 1) list.push("rate")
     if (info && (info.offersHdr || info.hdr)) list.push("hdr")
     if (info && info.improvable) list.push("best")
-    return list.concat(["detail", "sound"])
+    return list.concat(desk.installed ? ["detail", "sound"] : desk.installer ? ["install"] : [])
   }
   readonly property var levels: ["low", "medium", "high"]
   property string row: ""
@@ -143,6 +149,7 @@ Panel {
   }
   function move(dx, dy) {
     const i = rows.indexOf(row)
+    if (!rows.length) return
     if (i < 0) enter(rows[0])
     else if (dy) enter(rows[Math.max(0, Math.min(rows.length - 1, i + dy))])
     else place = Math.max(0, Math.min((row === "rate" ? info.rates.length : row === "detail" ? 3 : 1) - 1, place + dx))
@@ -152,6 +159,7 @@ Panel {
     else if (row === "rate") pickRate(info.rates[place])
     else if (row === "hdr") attempt(info.mode, !info.hdr)
     else if (row === "best") useBest()
+    else if (row === "install") install()
     else if (row === "detail") set("quality", levels[place])
     else if (row === "sound") set("sound", sound ? "off" : "on")
   }
@@ -316,8 +324,8 @@ Panel {
         }
         Note {
           width: parent.width
-          visible: !root.desk.installed || !root.desk.current
-          text: strings.t(root.desk.installed ? "unused" : "missing")
+          visible: root.desk.installed && !root.desk.current
+          text: strings.t("unused")
         }
 
         PanelSeparator { foreground: root.foreground }
@@ -393,6 +401,22 @@ Panel {
         PanelSeparator { foreground: root.foreground }
 
         Column {
+          visible: !root.desk.installed
+          width: parent.width
+          spacing: Style.space(8)
+          Words { text: strings.t("missing"); font.bold: true }
+          Note { width: parent.width; text: strings.t(root.desk.installer ? "missingNote" : "tooOld") }
+          Pill {
+            visible: root.desk.installer
+            spot: "install"
+            width: parent.width
+            text: strings.t("install")
+            onClicked: root.install()
+          }
+        }
+
+        Column {
+          visible: root.desk.installed
           width: parent.width
           spacing: Style.space(8)
           Words { text: strings.t("detail"); font.bold: true }
@@ -416,6 +440,7 @@ Panel {
         }
 
         Setting {
+          visible: root.desk.installed
           name: strings.t("sound")
           note: strings.t("soundNote")
           overhang: soundSwitch.cursorPad

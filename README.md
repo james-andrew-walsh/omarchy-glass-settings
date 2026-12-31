@@ -16,7 +16,9 @@ Some monitors hide HDR, and their higher refresh rates, while their screen is sp
 
 ## Install
 
-The monitor settings work on Omarchy 4.6. The glass screensaver needs Omarchy 4.7 (the development version, as of December 2026), so the glass detail, sound and preview are only useful there.
+The panel is optional. The screensaver works without it, and the monitor settings work without the screensaver. If the screensaver is missing, the panel offers to install it with Omarchy's own installer.
+
+The monitor settings work on Omarchy 4.6. The screensaver needs Omarchy 4.7 (the development version, as of December 2026).
 
 ```bash
 omarchy plugin add <this repository's address> --enable
