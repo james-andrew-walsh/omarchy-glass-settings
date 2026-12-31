@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+// A stand-in for Hyprland: $FAKE/config.json is what its configuration gives, $FAKE/now.json what is on screen.
+const fs = require("fs"), F = process.env.FAKE, args = process.argv.slice(2).filter((a) => a !== "-j")
+const read = (f) => JSON.parse(fs.readFileSync(`${F}/${f}`)), log = (t) => fs.appendFileSync(`${F}/log`, t + "\n")
+const apply = (monitors, lua) => {
+  const get = (k) => (new RegExp(`\\b${k} = "?([^",}]+)"?`).exec(lua) || [])[1]?.trim()
+  const m = monitors.find((m) => m.name === get("output"))
+  if (!m) return
+  const mode = /(\d+)x(\d+)@([\d.]+)/.exec(get("mode"))
+  if (mode && !fs.existsSync(`${F}/refuse`)) [m.width, m.height, m.refreshRate] = mode.slice(1).map(Number)
+  if (get("scale")) m.scale = Number(get("scale"))
+  if (get("bitdepth")) m.currentFormat = get("bitdepth") === "10" ? "XRGB2101010" : "XRGB8888"
+  if (get("cm")) m.colorManagementPreset = get("cm")
+}
+if (args[0] === "monitors") process.stdout.write(fs.readFileSync(`${F}/now.json`))
+else if (args[0] === "eval") { log(args[1]); const n = read("now.json"); apply(n, args[1]); fs.writeFileSync(`${F}/now.json`, JSON.stringify(n)) }
+else if (args[0] === "reload") {
+  log("reload")
+  const n = read("config.json"), file = `${process.env.XDG_CONFIG_HOME}/hypr/monitors.lua`
+  for (const line of fs.readFileSync(file, "utf8").split("\n")) if (/^hl\.monitor/.test(line)) apply(n, line)
+  if (fs.existsSync(`${F}/saved`)) apply(n, fs.readFileSync(`${F}/saved`, "utf8"))
+  fs.writeFileSync(`${F}/now.json`, JSON.stringify(n))
+}

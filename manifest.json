@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.james-andrew-walsh.glass-settings",
+  "name": "Glass screensaver settings",
+  "version": "0.1.0",
+  "author": "James Andrew Walsh",
+  "description": "Shows what your monitor can do and sets it up for the glass screensaver",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Panel.qml" },
+  "barWidget": {
+    "displayName": "Glass screensaver",
+    "description": "Monitor setup, glass detail and sound for the glass screensaver",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

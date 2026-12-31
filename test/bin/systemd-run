@@ -1,0 +1,6 @@
+#!/bin/bash
+# Runs the command after $FAKE_SECONDS in place of the real 15.
+echo "timer on" >>"$FAKE/log"
+[[ ! -f $FAKE/notimer ]] || exit 1
+while [[ $1 == --* ]]; do shift; done
+(setsid bash -c 'echo $$ >"$FAKE/timer"; sleep "$FAKE_SECONDS"; rm -f "$FAKE/timer"; exec "$@"' _ "$@" 9>&- >/dev/null 2>&1 &)

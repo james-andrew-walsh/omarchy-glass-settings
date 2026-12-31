@@ -1,0 +1,2 @@
+#!/bin/bash
+[[ $* != *stop* || ! -f $FAKE/timer ]] || { kill -- "-$(<"$FAKE/timer")"; rm -f "$FAKE/timer"; echo "timer off" >>"$FAKE/log"; }

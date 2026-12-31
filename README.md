@@ -1,0 +1,43 @@
+# Glass screensaver settings
+
+An Omarchy bar button with a panel for the glass screensaver. It shows what your monitor can do and what it is doing now: resolution, refresh rate and HDR. One button switches it to its best resolution and refresh rate. The panel also sets the glass detail and turns the sound on or off.
+
+![The panel under its button in the bar](preview.png)
+
+## Trying a change
+
+Every change to the monitor is a trial of 15 seconds. Press Enter or Keep to save it. Press Esc or Go back, or do nothing, and the old picture returns. The countdown runs outside the bar, so it works even if the screen stays black or the bar crashes. Nothing is saved until you keep it, so a restart also brings the old picture back.
+
+## HDR
+
+HDR is a separate switch, and "Use the best settings" leaves it as it is. It puts the whole desktop in HDR, with ordinary windows at 200 nits. The glass itself is still drawn in standard color.
+
+Some monitors hide HDR, and their higher refresh rates, while their screen is split between two computers. Turn the split off to get them back.
+
+## Install
+
+You need Omarchy 4.7 (the development version, as of December 2026) and the glass screensaver.
+
+```bash
+omarchy plugin add <this repository's address> --enable
+```
+
+Click the four tiles in the bar. With the keyboard, use the arrow keys and Enter.
+
+## What it changes
+
+- Resolution and refresh rate are saved with Omarchy's own `omarchy-hyprland-monitor-resolution`.
+- HDR is saved in `~/.config/hypr/monitors.lua`, between two lines that start with `-- omarchy-glass-settings`. Omarchy's monitor settings have no place for it.
+- Glass detail and sound are saved in `~/.config/omarchy-glass.conf`.
+
+## Remove
+
+```bash
+omarchy plugin remove io.github.james-andrew-walsh.glass-settings
+```
+
+Your monitor keeps its settings. To take HDR out as well, turn it off in the panel first, or delete the marked lines from `monitors.lua`.
+
+## Working on it
+
+`display.sh` reads and changes the monitor, `Model.js` works out what to say about it, and `Panel.qml` draws the panel. Run the tests with `node --test test/display.test.mjs`. They use stand-ins, so they never touch your monitor.

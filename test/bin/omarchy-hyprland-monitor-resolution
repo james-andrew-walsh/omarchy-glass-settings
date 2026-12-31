@@ -1,0 +1,6 @@
+#!/bin/bash
+# --monitor NAME MODE
+echo "save $2 $3" >>"$FAKE/log"
+[[ ! -f $FAKE/nosave ]] || exit 1
+echo "output = \"$2\", mode = \"$3\"" >"$FAKE/saved"
+hyprctl eval "hl.monitor({ output = \"$2\", mode = \"$3\" })"
