@@ -167,3 +167,14 @@ test("knows whether the screensaver is there, and whether Omarchy can install on
   d.flag("no-glass")
   assert.deepEqual([d.state().installed, d.state().installer], [false, true])
 })
+
+test("leaves what the screensaver settled on alone", () => {
+  const settled = "[settled]\nmedium-2560x1440=0.9\nquality=x\n"
+  for (const [before, after] of [["[General]\nquality=low\n\n" + settled, "[General]\nquality=high\n\n" + settled], [settled + "[General]\nsound=on\n", settled + "[General]\nquality=high\nsound=on\n"], [settled, "quality=high\n" + settled]]) {
+    const d = desk([split])
+    writeFileSync(d.conf, before)
+    assert.equal(d.run("set", "quality", "high").code, 0)
+    assert.equal(readFileSync(d.conf, "utf8"), after)
+    assert.equal(d.state().quality, "high")
+  }
+})
