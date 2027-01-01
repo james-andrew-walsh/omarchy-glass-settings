@@ -12,7 +12,7 @@ Every change to the monitor is a trial of 15 seconds. Press Enter or Keep to sav
 
 ## HDR
 
-HDR is a separate switch, and "Use the best settings" leaves it as it is. It puts the whole desktop in HDR, with ordinary windows at 200 nits. The glass itself is still drawn in standard color, because Omarchy cannot show a screensaver in HDR yet.
+HDR is a separate switch, and "Use the best settings" leaves it as it is. It puts the whole desktop in HDR, with ordinary windows at 200 nits. The glass itself needs the optional [HDR add-on](https://github.com/james-andrew-walsh/omarchy-glass-screensaver/tree/main/hdr-addon) to go brighter than white.
 
 Some monitors hide HDR, and their higher refresh rates, while their screen is split between two computers. Turn the split off to get them back.
 
