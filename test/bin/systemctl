@@ -1,2 +1,3 @@
 #!/bin/bash
 [[ $* != *stop* || ! -f $FAKE/timer ]] || { kill -- "-$(<"$FAKE/timer")"; rm -f "$FAKE/timer"; echo "timer off" >>"$FAKE/log"; }
+[[ $* != *reset-failed* ]] # as the real one fails once the timer is gone

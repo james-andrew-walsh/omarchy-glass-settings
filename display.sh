@@ -71,6 +71,7 @@ clean_scale() {
 stop_timer() {
   systemctl --user stop "$unit.timer" >/dev/null 2>&1
   systemctl --user reset-failed "$unit.timer" "$unit.service" >/dev/null 2>&1
+  return 0 # both fail when the timer is already gone, which is fine
 }
 
 undo() {

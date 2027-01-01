@@ -240,12 +240,12 @@ Panel {
   }
   component Pill: Button {
     property string spot: ""
-    property int index: 0
+    property int slot: 0
     foreground: root.foreground
     fontFamily: root.fontFamily
     bordered: true
-    hasCursor: root.at(spot, index)
-    onHovered: function(over) { if (over) root.point(spot, index) }
+    hasCursor: root.at(spot, slot)
+    onHovered: function(over) { if (over) root.point(spot, slot) }
   }
 
   KeyboardPanel {
@@ -349,7 +349,9 @@ Panel {
               model: root.info ? root.info.rates : []
               Pill {
                 required property var modelData
+                required property int index
                 spot: "rate"
+                slot: index
                 horizontalPadding: Style.spacing.md
                 text: strings.t("rate").arg(Commons.I18n.formatNumber(modelData.hz))
                 selected: modelData.on
@@ -428,7 +430,9 @@ Panel {
               model: root.levels
               Pill {
                 required property string modelData
+                required property int index
                 spot: "detail"
+                slot: index
                 width: (details.width - details.spacing * 2) / 3
                 text: strings.t(modelData)
                 selected: root.quality === modelData
