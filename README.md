@@ -24,7 +24,15 @@ The monitor settings work on Omarchy 4.6. The screensaver needs Omarchy 4.7 (the
 omarchy plugin add <this repository's address> --enable
 ```
 
-Click the four tiles in the bar. With the keyboard, use the arrow keys and Enter.
+Click the four tiles in the bar, or open the panel from the keyboard. Omarchy opens the panels at the right of the bar with Super + Ctrl + 1 to 9, counted from the left. For a shortcut that stays the same, add this line to `~/.config/hypr/bindings.lua`:
+
+```lua
+o.bind("SUPER + CTRL + G", "Glass screensaver settings", { panel = "io.github.james-andrew-walsh.glass-settings" })
+```
+
+The arrow keys move, Enter presses and Esc closes.
+
+After an update, run `omarchy restart shell`. Until then the bar can keep running the old version.
 
 ## What it changes
 
