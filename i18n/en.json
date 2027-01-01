@@ -16,6 +16,7 @@
   "hdrNone": "Not offered. Some monitors hide it while their screen is split.",
   "hdrOff": "Supported. Stays off unless you turn it on.",
   "hdrOn": "The monitor is in HDR mode. The glass is still in standard color.",
+  "hdrBoth": "The monitor is in HDR mode, and so is the glass.",
   "useBest": "Use the best settings",
   "bestNote": "Switches to %1. The screen may go black for a moment, and it changes back by itself unless you keep it.",
   "atBest": "Your monitor is at its best",

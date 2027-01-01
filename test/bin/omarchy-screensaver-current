@@ -1,2 +1,2 @@
 #!/bin/bash
-echo glass
+cat "$FAKE/current" 2>/dev/null || echo glass

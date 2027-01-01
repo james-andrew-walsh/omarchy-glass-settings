@@ -22,7 +22,7 @@ Panel {
   readonly property string script: String(Qt.resolvedUrl("display.sh")).replace(/^file:\/\//, "")
 
   // ---- What display.sh says ----
-  property var desk: ({ monitors: [], trial: null, installed: true, installer: true, current: true, quality: "", sound: "" })
+  property var desk: ({ monitors: [], trial: null, installed: true, installer: true, current: true, glassHdr: false, quality: "", sound: "" })
   readonly property string screenName: button.QsWindow.window && button.QsWindow.window.screen ? button.QsWindow.window.screen.name : ""
   readonly property var monitor: {
     const all = desk.monitors
@@ -364,7 +364,7 @@ Panel {
         Setting {
           visible: root.info !== null
           name: strings.t("hdr")
-          note: !root.info ? "" : strings.t(root.info.hdr ? "hdrOn" : root.info.offersHdr ? "hdrOff" : "hdrNone")
+          note: !root.info ? "" : strings.t(root.info.hdr ? (root.desk.glassHdr ? "hdrBoth" : "hdrOn") : root.info.offersHdr ? "hdrOff" : "hdrNone")
           overhang: hdrSwitch.cursorPad
           ToggleSwitch {
             id: hdrSwitch

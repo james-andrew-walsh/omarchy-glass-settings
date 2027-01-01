@@ -50,15 +50,18 @@ setting() {
 }
 
 state() {
-  local monitors current=false installed=false installer=false trying=null
+  local monitors current=false installed=false installer=false trying=null name glass_hdr=false
   monitors=$(hyprctl monitors -j) || fail "no answer from Hyprland"
   omarchy-screensaver-list 2>/dev/null | grep -qxF glass && installed=true
   command -v omarchy-screensaver-install >/dev/null && installer=true # from Omarchy 4.7
-  [[ $(omarchy-screensaver-current 2>/dev/null) == "glass" ]] && current=true
+  # omarchy-glass-hdr shows the same glass through a host that can output HDR.
+  name=$(omarchy-screensaver-current 2>/dev/null)
+  [[ $name == "omarchy-glass-hdr" ]] && glass_hdr=true
+  [[ $name == "glass" || $glass_hdr == "true" ]] && current=true
   [[ -f $trial ]] && trying=$(cat "$trial")
   jq -nc --argjson monitors "$monitors" --argjson trial "${trying:-null}" --argjson installed "$installed" --argjson installer "$installer" \
-    --argjson current "$current" --arg quality "$(setting quality)" --arg sound "$(setting sound)" \
-    '{$monitors, $trial, $installed, $installer, $current, $quality, $sound}'
+    --argjson current "$current" --argjson glassHdr "$glass_hdr" --arg quality "$(setting quality)" --arg sound "$(setting sound)" \
+    '{$monitors, $trial, $installed, $installer, $current, $glassHdr, $quality, $sound}'
 }
 
 # Hyprland takes only a scale that divides the mode into whole pixels, in steps of 1/120.

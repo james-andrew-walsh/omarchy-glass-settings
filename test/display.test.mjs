@@ -178,3 +178,11 @@ test("leaves what the screensaver settled on alone", () => {
     assert.equal(d.state().quality, "high")
   }
 })
+
+test("counts the HDR version of the glass as the glass", () => {
+  const d = desk([split])
+  const use = (name) => { writeFileSync(join(d.F, "current"), name + "\n"); const s = d.state(); return [s.current, s.glassHdr] }
+  assert.deepEqual(use("glass"), [true, false])
+  assert.deepEqual(use("omarchy-glass-hdr"), [true, true])
+  assert.deepEqual(use("medusa"), [false, false])
+})
